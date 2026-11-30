@@ -11,18 +11,22 @@ const R = (c) => reais(c).replace(/ /g, ' ');
 const lista = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1];
 
 export function montarTexto() {
-  const desc = Object.values(PERIODOS).filter((p) => p.desconto).map((p) => `${p.label} ${Math.round(p.desconto * 100)}%`).join(', ');
+  const desc = Object.values(PERIODOS).filter((p) => p.desconto && !p.unico).map((p) => `${p.label} ${Math.round(p.desconto * 100)}%`).join(', ');
   const L = [];
   L.push(`PLANOS (todos para o Instagram da empresa; valor mensal à vista no Pix; o cartão fica um pouco maior porque a taxa já está no valor; descontos por período contratado: ${desc}):`);
   for (const [id, pl] of Object.entries(PLANOS)) {
     const e = (ENTREGAS[id]?.entregas || []).slice(1).map((x) => x.replace(/ \(ao vivo ou por relatório\) para ouvir o seu feedback/, ''));
-    L.push(`- ${pl.nome}: ${R(pl.mensal * 100)}/mês no Pix. Entregas: ${e.join('; ')}.`);
+    L.push(`- ${pl.nome}: ${R(pl.mensal * 100)}${pl.unico ? ' (pagamento único)' : '/mês'} no Pix. Entregas: ${e.join('; ')}.`);
+    if (pl.unico) {
+      const u = cotacao(id, 'unico', 'cartao', '', SEM_TESTE);
+      L.push(`  Valor: ${R(u.pixCentavos)} no Pix ou ${R(u.cartaoCentavos)} no cartão, uma vez só (periodo_id "unico").`);
+      continue;
+    }
     const cv = (per, forma) => cotacao(id, per, forma, '', SEM_TESTE);
     const m = cv('mensal', 'cartao'), t = cv('trimestral', 'pix'), tc = cv('trimestral', 'cartao'), s = cv('semestral', 'pix'), sc = cv('semestral', 'cartao'), a = cv('anual', 'pix'), ac = cv('anual', 'cartao');
     L.push(`  Valores: mensal ${R(m.pixCentavos)} no Pix ou ${R(m.cartaoCentavos)} no cartão por mês; 3 meses ${R(t.pixCentavos)} no Pix ou ${R(tc.cartaoCentavos)} no cartão em até 3x; 6 meses ${R(s.pixCentavos)} no Pix ou ${R(sc.cartaoCentavos)} no cartão em até 6x; 12 meses ${R(a.pixCentavos)} no Pix ou ${R(ac.cartaoCentavos)} no cartão em até 12x (total do período).`);
   }
-  L.push(`- Rede extra: o plano é para o Instagram; levar a mesma produção a mais uma rede (${lista(REDES)}) custa por mês, cada uma: ${Object.entries(PLANOS).map(([, p]) => `${p.nome} +${R(p.redeExtra * 100)}`).join(', ')}.`);
-  L.push(`- Visita técnica (gravação presencial) só em ${lista(AREA)}; o Premium inclui 1 por mês e nos outros planos pode ser contratada como extra por ${R(VISITA_EXTRA * 100)} cada.`);
+  L.push(`- Captação presencial: só na Assinatura (1 diária por mês) e só em ${lista(AREA)}. Os demais planos são 100% remotos, para todo o Brasil.`);
   L.push('- Plano sob medida (quantidades personalizadas): é montado e orçado pela equipe.');
   if (PLANOS.start) L.push(`- Dica: o ${PLANOS.start.nome} (${R(PLANOS.start.mensal * 100)}/mês) é a assessoria mais barata. Quando o cliente pedir só edição de vídeo e disser que precisa de vídeo todo mês, apresente o ${PLANOS.start.nome} uma vez, sem insistir.`);
   L.push('SERVIÇOS AVULSOS (sem mensalidade, pagamento único; valor no Pix, o cartão é um pouco maior):');

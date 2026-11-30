@@ -7,6 +7,8 @@ export const PERIODOS = {
   // Antecipação: 1,25% ao mês (à vista) e 1,7% ao mês por parcela (parcelado). Custo total por período:
   //   mensal 2,99+1,25=4,24% -> 4,5% | 3x 3,49+3,40=6,89% -> 7% | 6x 3,49+5,95=9,44% -> 9,5% | 12x 3,99+11,05=15,04% -> 15,5%
   // Se mudar as taxas da conta, ajuste aqui e no CFG.periods do index.html.
+  // unico: pagamento único (Diagnóstico). Mesma taxa do à vista; nunca vira assinatura.
+  unico:      { label: 'Pagamento único', meses: 1, desconto: 0, parcelas: 1, taxa: 0.045, unico: true },
   mensal:     { label: 'Mensal',   meses: 1,  desconto: 0,    parcelas: 1,  taxa: 0.045 },
   trimestral: { label: '3 meses',  meses: 3,  desconto: 0.05, parcelas: 3,  taxa: 0.07 },
   semestral:  { label: '6 meses',  meses: 6,  desconto: 0.10, parcelas: 6,  taxa: 0.095 },
@@ -14,11 +16,13 @@ export const PERIODOS = {
 };
 
 export const PLANOS = {
-  // redeExtra: valor por mês para levar a mesma produção a mais uma rede (cerca de 30% do plano, PROVISÓRIO: confirme os valores). O id 'completo' é o plano Premium.
-  start:     { nome: 'Start',     mensal: 697,  visita: false, redeExtra: 210 },
-  essencial: { nome: 'Essencial', mensal: 1197, visita: false, redeExtra: 360 },
-  medio:     { nome: 'Médio',     mensal: 1697, visita: false, redeExtra: 510 },
-  completo:  { nome: 'Premium',   mensal: 2497, visita: true,  redeExtra: 750 },
+  // Planos da versão "Ritmo Intencional" (substituem Start/Essencial/Médio/Premium). Valor mensal à vista no Pix.
+  // unico: cobrança única (sem mensalidade). visita: inclui captação presencial (só Barcarena e Belém).
+  // redeExtra: 0 = o plano não vende redes extras.
+  diagnostico:   { nome: 'Diagnóstico Intencional', mensal: 497,  unico: true,  visita: false, redeExtra: 0 },
+  direcao:       { nome: 'Direção',                 mensal: 1497, visita: false, redeExtra: 0 },
+  posicionamento:{ nome: 'Posicionamento',          mensal: 2497, visita: false, redeExtra: 0 },
+  assinatura:    { nome: 'Assinatura',              mensal: 3497, visita: true,  redeExtra: 0 },
 };
 
 export const REDES = ['TikTok', 'Facebook', 'YouTube Shorts'];
@@ -41,8 +45,9 @@ export function cotacao(planoId, periodoId, forma, redesExtra = '', { semTeste =
   const plano = Object.hasOwn(PLANOS, planoId) ? PLANOS[planoId] : null;
   const per = Object.hasOwn(PERIODOS, periodoId) ? PERIODOS[periodoId] : null;
   if (!plano || !per || (forma !== 'pix' && forma !== 'cartao')) return null;
+  if (!!plano.unico !== !!per.unico) return null; // Diagnóstico só no pagamento único; os demais, nos outros períodos
   const redes = String(redesExtra || '').split(',').map((x) => x.trim()).filter(Boolean);
-  if (redes.length > REDES.length || new Set(redes).size !== redes.length || redes.some((x) => !REDES.includes(x))) return null;
+  if (redes.length > REDES.length || new Set(redes).size !== redes.length || redes.some((x) => !REDES.includes(x)) || (redes.length && !plano.redeExtra)) return null;
   const rede = redes.join(' + ');
   const mensal = plano.mensal + redes.length * plano.redeExtra;
   let pix = Math.round(mensal * (1 - per.desconto) * per.meses * 100);
@@ -50,7 +55,7 @@ export function cotacao(planoId, periodoId, forma, redesExtra = '', { semTeste =
   if (teste >= 100) pix = teste; // modo de teste: cobra um valor pequeno
   const cartao = Math.round(pix / (1 - per.taxa));
   return {
-    plano: plano.nome, periodo: per.label, meses: per.meses, recorrente: per.meses === 1 && !(teste >= 100), // em teste, nunca cria assinatura
+    plano: plano.nome, periodo: per.label, meses: per.meses, recorrente: per.meses === 1 && !per.unico && !(teste >= 100), // em teste, nunca cria assinatura
     parcelas: per.parcelas, forma, visita: plano.visita, rede, redes,
     pixCentavos: pix, cartaoCentavos: cartao, valorCentavos: forma === 'pix' ? pix : cartao,
     teste: teste >= 100,

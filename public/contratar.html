@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contratar | Studios Miau</title>
+<meta name="description" content="Contrate o seu plano ou serviço da Studios Miau. Pix à vista ou cartão, com a taxa já incluída.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://studiosmiau.com.br/contratar">
+<meta name="theme-color" content="#F4EFE7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Studios Miau">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://studiosmiau.com.br/contratar">
+<meta property="og:title" content="Contratar | Studios Miau">
+<meta property="og:description" content="Contrate o seu plano ou serviço da Studios Miau. Pix à vista ou cartão, com a taxa já incluída.">
+<!-- og:image: troque /og.png por uma nova imagem 1200x630 (mesmo nome); some ?v=4 ao trocar, para o WhatsApp renovar a miniatura -->
+<meta property="og:image" content="https://studiosmiau.com.br/og.png?v=3">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Studios Miau: estratégia e vídeo para Instagram de empresas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contratar | Studios Miau">
+<meta name="twitter:description" content="Contrate o seu plano ou serviço da Studios Miau. Pix à vista ou cartão, com a taxa já incluída.">
+<meta name="twitter:image" content="https://studiosmiau.com.br/og.png?v=3">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/#inicio"><img src="/img/logo.webp" width="44" height="44" alt=""><span>Studios Miau</span></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="/#inicio">Início</a>
+      <a href="/#metodo">Método</a>
+      <a href="/planos">Planos</a>
+      <a href="/#cases">Cases</a>
+      <a href="/servicos">Serviços</a>
+    </nav>
+    <a class="btn btn-sm top-wa" href="/#contato" data-wa data-msg="Oi! Vim pelo site e quero conversar.">WhatsApp</a>
+  </div>
+</header>
+
+<main id="conteudo">
+<div class="wrap">
+  <div class="pagehead">
+    <span class="eyebrow">Contratar</span>
+    <h1 id="ct-h1">Falta pouco</h1>
+    <p class="lead" id="ct-sub">Preencha os dados abaixo e siga para o pagamento seguro.</p>
+  </div>
+
+  <div class="contr" id="ct" hidden>
+    <aside class="resumo" aria-live="polite">
+      <h2>Resumo</h2>
+      <div id="ct-resumo"></div>
+    </aside>
+
+    <form class="form" id="ct-form" novalidate>
+      <fieldset id="ct-per" hidden>
+        <legend>Período</legend>
+        <div id="ct-per-opts"></div>
+      </fieldset>
+
+      <fieldset id="ct-forma">
+        <legend>Forma de pagamento</legend>
+        <div id="ct-forma-opts"></div>
+      </fieldset>
+
+      <fieldset id="ct-qtd-box" hidden>
+        <label class="f" for="ct-qtd">Quantidade <small id="ct-qtd-un"></small>
+          <input type="number" id="ct-qtd" min="1" value="1" inputmode="numeric"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Seus dados</legend>
+        <label class="f" for="f-nome">Seu nome<input type="text" id="f-nome" autocomplete="name" required></label>
+        <label class="f" for="f-empresa">Nome da empresa<input type="text" id="f-empresa" autocomplete="organization" required></label>
+        <label class="f" for="f-insta">Instagram da empresa <small>(sem o @)</small><input type="text" id="f-insta" autocapitalize="none" autocomplete="off"></label>
+        <label class="f" for="f-whats">WhatsApp com DDD<input type="tel" id="f-whats" autocomplete="tel" inputmode="tel" required></label>
+        <label class="f" for="f-email">E-mail <small>(opcional)</small><input type="email" id="f-email" autocomplete="email"></label>
+        <label class="f" for="f-doc">CPF ou CNPJ <small>(para emitir a cobrança)</small><input type="text" id="f-doc" inputmode="numeric" autocomplete="off" required></label>
+        <label class="f" for="f-cidade" id="f-cidade-box" hidden>Cidade da sua empresa
+          <select id="f-cidade"><option value="">Escolha a cidade</option></select></label>
+        <label class="f" for="f-msg" id="f-msg-box" hidden><span id="f-msg-l">Detalhes do pedido</span> <small>(opcional)</small><textarea id="f-msg"></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Não preencha<input type="text" id="f-site" tabindex="-1" autocomplete="off"></label></div>
+      </fieldset>
+
+      <label class="chk"><input type="checkbox" id="f-aceite" required><span>Li e aceito os <a href="/termos" target="_blank" rel="noopener">termos de contratação</a>.</span></label>
+
+      <p class="erro" id="ct-erro" role="alert" hidden></p>
+      <button type="submit" class="btn btn-block" id="ct-enviar">Ir para o pagamento</button>
+      <p class="resumo-n" style="margin-top:12px;font-size:.85rem;color:var(--muted)">O pagamento abre na página segura do Asaas. Depois que for confirmado, a gente chama você no WhatsApp em até 24 horas.</p>
+    </form>
+  </div>
+
+  <div id="ct-fim" hidden></div>
+  <div id="ct-erro-url" hidden>
+    <p>Não encontramos o plano ou serviço escolhido.</p>
+    <p style="margin-top:18px"><a class="btn" href="/planos">Ver os planos</a></p>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><img class="foot-logo" src="/img/logo.webp" width="96" height="96" alt="Studios Miau" loading="lazy" decoding="async">
+    <p>Studios Miau · Barcarena/PA · Atendimento remoto para todo o Brasil</p></div>
+    <nav aria-label="Contato e páginas">
+      <a href="/planos">Planos</a>
+      <a href="/servicos">Serviços</a>
+      <a href="/termos">Termos</a>
+      <a href="/#contato" data-wa data-msg="Olá! Quero um diagnóstico do Instagram da minha empresa.">WhatsApp</a>
+      <!-- Instagram ESCONDIDO até preencher: troque PREENCHER (no link e no texto) pelo @ da Studios Miau e apague o hidden -->
+      <a href="https://www.instagram.com/PREENCHER/" target="_blank" rel="noopener" hidden>Instagram @[PREENCHER]</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/js/precos.js"></script>
+<script src="/js/site.js"></script>
+<script>
+(function(){
+'use strict';
+var P=window.PRECOS,$=function(s){return document.querySelector(s);};
+var q=new URLSearchParams(location.search);
+var planoId=q.get('plano'),servId=q.get('servico');
+var pl=planoId&&P.planos[planoId]?P.planos[planoId]:null;
+var sv=servId&&P.servicos[servId]?P.servicos[servId]:null;
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+var isPayUrl=function(u){try{var x=new URL(u);return x.protocol==='https:'&&(x.hostname==='asaas.com'||x.hostname.slice(-10)==='.asaas.com');}catch(e){return false;}};
+if(!pl&&!sv){$('#ct-erro-url').hidden=false;return;}
+$('#ct').hidden=false;
+
+var S={per:pl?(pl.unico?'unico':(q.get('periodo')==='anual'?'anual':'mensal')):null,forma:'pix',qtd:1,enviando:false};
+var nome=pl?pl.nome:sv.nome;
+$('#ct-h1').textContent=pl?'Contratar o plano '+nome:'Contratar: '+nome;
+document.title=($('#ct-h1').textContent)+' | Studios Miau';
+
+function cot(){
+  if(pl) return P.cotar(planoId,S.per);
+  return P.cotarServico(servId,S.qtd);
+}
+function valorTxt(c,forma){
+  if(pl&&c.meses===12){
+    return forma==='pix'?P.brl(c.pix)+' à vista':P.brl(c.cartao)+' em até 12x de '+P.brl(Math.round(c.cartao/12));
+  }
+  var v=forma==='pix'?c.pix:c.cartao;
+  return P.brl(v)+(pl&&c.recorrente?' por mês':'');
+}
+function paintOpts(){
+  if(pl&&!pl.unico){
+    $('#ct-per').hidden=false;
+    var m=P.cotar(planoId,'mensal'),a=P.cotar(planoId,'anual');
+    $('#ct-per-opts').innerHTML=
+      '<label class="opt"><input type="radio" name="per" value="mensal"'+(S.per==='mensal'?' checked':'')+'><span><b>Mensal</b><small>'+P.brl(m.pix)+' por mês no Pix · contrato mínimo de 3 meses</small></span></label>'+
+      '<label class="opt"><input type="radio" name="per" value="anual"'+(S.per==='anual'?' checked':'')+'><span><b>12 meses, com 15% de desconto</b><small>'+P.brl(a.pix)+' no Pix · ou em até 12x sem juros no cartão</small></span></label>';
+  }
+  var c=cot();
+  $('#ct-forma-opts').innerHTML=
+    '<label class="opt"><input type="radio" name="forma" value="pix"'+(S.forma==='pix'?' checked':'')+'><span><b>Pix</b><small>'+valorTxt(c,'pix')+'</small></span></label>'+
+    '<label class="opt"><input type="radio" name="forma" value="cartao"'+(S.forma==='cartao'?' checked':'')+'><span><b>Cartão de crédito</b><small>'+valorTxt(c,'cartao')+' · taxa já incluída</small></span></label>';
+}
+function paintResumo(){
+  var c=cot(),h='';
+  h+='<div class="linha"><span>'+(pl?'Plano':'Serviço')+'</span><b>'+esc(nome)+'</b></div>';
+  if(pl) h+='<div class="linha"><span>Período</span><b>'+esc(P.periodos[S.per].label)+'</b></div>';
+  else if(S.qtd>1) h+='<div class="linha"><span>Quantidade</span><b>'+S.qtd+'</b></div>';
+  h+='<div class="linha"><span>Pagamento</span><b>'+(S.forma==='pix'?'Pix':'Cartão')+'</b></div>';
+  h+='<div class="linha tot"><span>Valor</span><b>'+valorTxt(c,S.forma)+'</b></div>';
+  var n='';
+  if(pl&&pl.unico) n='Se você contratar um plano em até 7 dias, este valor é abatido da primeira mensalidade.';
+  else if(pl&&S.per==='mensal') n='Assinatura mensal, com contrato mínimo de 3 meses (o ciclo do método).';
+  else if(pl) n='Pagamento de 12 meses, com 15% de desconto.';
+  else n='Pagamento único, sem mensalidade.';
+  h+='<p class="n">'+n+' O cartão já inclui a taxa, sem juros separados.</p>';
+  $('#ct-resumo').innerHTML=h;
+}
+function paint(){paintOpts();paintResumo();}
+
+/* campos específicos */
+if(pl&&pl.visita){
+  $('#f-cidade-box').hidden=false;
+  var sel=$('#f-cidade');
+  P.area.forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o);});
+  var o2=document.createElement('option');o2.value='outra';o2.textContent='Outra cidade';sel.appendChild(o2);
+  sel.required=true;
+}
+if(sv){
+  $('#f-msg-box').hidden=false;
+  if(servId==='musica') $('#f-msg-l').textContent='Conte o que você precisa (estilo, referências, o que quer dizer)';
+  if(sv.max>1){
+    $('#ct-qtd-box').hidden=false;$('#ct-qtd').max=sv.max;$('#ct-qtd-un').textContent=sv.un;
+    var qn=parseInt(q.get('qtd'),10);if(qn>=1&&qn<=sv.max){S.qtd=qn;$('#ct-qtd').value=qn;}
+  }
+}
+document.addEventListener('change',function(e){
+  var t=e.target;
+  if(t.name==='per'){S.per=t.value;paint();}
+  else if(t.name==='forma'){S.forma=t.value;paint();}
+  else if(t.id==='ct-qtd'){var n=parseInt(t.value,10);if(!(n>=1))n=1;if(sv&&n>sv.max)n=sv.max;S.qtd=n;t.value=n;paint();}
+});
+paint();
+
+function erro(msg){var b=$('#ct-erro');b.textContent=msg;b.hidden=false;b.scrollIntoView({behavior:'smooth',block:'center'});}
+function sid(){try{var s=sessionStorage.getItem('sm_sid');if(!s){s=Date.now().toString(36)+Math.random().toString(36).slice(2,8);sessionStorage.setItem('sm_sid',s);}return s;}catch(e){return '';}}
+
+$('#ct-form').addEventListener('submit',function(ev){
+  ev.preventDefault();if(S.enviando)return;
+  $('#ct-erro').hidden=true;
+  var nomeC=$('#f-nome').value.trim(),emp=$('#f-empresa').value.trim(),zap=$('#f-whats').value.trim(),doc=$('#f-doc').value.replace(/\D/g,''),cid=$('#f-cidade').value;
+  if(!nomeC) return erro('Escreva o seu nome.');
+  if(!emp) return erro('Escreva o nome da empresa.');
+  if(zap.replace(/\D/g,'').length<10) return erro('Confira o WhatsApp, com DDD.');
+  if(doc.length!==11&&doc.length!==14) return erro('Confira o CPF ou CNPJ.');
+  if(pl&&pl.visita&&!cid) return erro('Escolha a cidade da sua empresa.');
+  if(!$('#f-aceite').checked) return erro('É preciso aceitar os termos de contratação.');
+  var insta=$('#f-insta').value.replace(/[@\s]/g,'');
+  var fora=pl&&pl.visita&&cid==='outra';
+  var msg=$('#f-msg').value.trim();
+  if(sv&&S.qtd>1) msg='QUANTIDADE: '+S.qtd+'\n'+msg;
+  if(fora) msg='AJUSTAR PLANO: quer o '+nome+' ('+P.periodos[S.per].label+', '+(S.forma==='cartao'?'cartão':'Pix')+'), mas a cidade fica fora da área de captação presencial (Barcarena e Belém).';
+  var payload={sid:sid(),modo:fora?'contato':(pl?'plan':'service'),termos_versao:P.termos,
+    plano_id:pl&&!fora?planoId:null,periodo_id:pl&&!fora?S.per:null,forma:fora?'':S.forma,rede_extra:'',
+    servico_id:sv?servId:null,quantidade:sv?S.qtd:1,sob_medida:null,
+    objetivo:'',segmento:'',aparecer:'',cidade:(pl&&pl.visita&&cid&&cid!=='outra')?cid:'',mensagem:msg,
+    nome:nomeC,empresa:emp,instagram:insta?'@'+insta:'',whatsapp:zap,email:$('#f-email').value.trim(),documento:doc,
+    aceite:!fora,website:$('#f-site').value};
+  S.enviando=true;var b=$('#ct-enviar');b.disabled=true;b.textContent='Enviando…';
+  fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+  .then(function(r){return (r.headers.get('content-type')||'').indexOf('json')>-1?r.json():null;}).catch(function(){return null;})
+  .then(function(res){
+    S.enviando=false;b.disabled=false;b.textContent='Ir para o pagamento';
+    if(res&&res.ok){
+      var primeiro=nomeC.split(' ')[0],h='';
+      if(res.pagamento_url&&isPayUrl(res.pagamento_url)){
+        h='<div class="ok-box"><h2>Tudo certo, '+esc(primeiro)+'! Agora é só pagar.</h2><p>O pagamento abre na página segura do Asaas. Lá você confirma seus dados (nome e CPF ou CNPJ) e paga. Confira se o endereço tem <b>asaas.com</b>. Depois que o pagamento for confirmado, você recebe no WhatsApp um formulário rápido e a gente chama você em até 24 horas.</p><a class="btn" href="'+esc(res.pagamento_url)+'" rel="noopener noreferrer">Ir para o pagamento</a></div>';
+      }else{
+        h='<div class="ok-box"><h2>Recebemos, '+esc(primeiro)+'!</h2><p>'+(fora?'A gente responde no seu WhatsApp em breve para ajustar o plano.':'A equipe vai mandar o link de pagamento no seu WhatsApp.')+'</p><a class="btn btn-line" href="/">Voltar ao início</a></div>';
+      }
+      $('#ct').hidden=true;var f=$('#ct-fim');f.innerHTML=h;f.hidden=false;f.scrollIntoView({behavior:'smooth',block:'start'});
+    }else{
+      erro(res&&res.erro?res.erro:'Não foi possível enviar agora. Tente de novo ou chame a gente no WhatsApp.');
+    }
+  });
+});
+})();
+</script>
+</body>
+</html>

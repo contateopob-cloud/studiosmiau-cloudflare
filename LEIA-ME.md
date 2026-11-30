@@ -212,3 +212,12 @@ Plano de entrada: 1 Reels por mês, 4 stories por semana, organização do perfi
 
 ## Prévia: botão de WhatsApp depois da reação (novo)
 Depois de tocar em Gostei muito / Quero ajustar algo / Tenho uma dúvida, a página mostra o botão "Continuar no WhatsApp" com a mensagem pronta daquela reação. O número e a mensagem vêm do painel (Vendas → Prévias) pelo Apps Script v79; sem número no painel, vale o `WHATSAPP` do Cloudflare. `POST /api/previa {c, r}` agora devolve `{ok, botaoWhats, botaoMensagem, incentivo}`. Com Apps Script antigo, a página usa a mensagem padrão e nada quebra.
+
+
+## Páginas e preços (versão Ritmo Intencional, 30/11/2026)
+- Páginas: `public/index.html` (home e prévia /p/), `planos.html`, `servicos.html`, `contratar.html`, `bio.html`. CSS em `public/css/site.css`; JS em `public/js/`.
+- Quem COBRA o preço é o servidor: `netlify/lib/precos.mjs`. Ao mudar um valor, mude também: os cards em `index.html` e `planos.html`, e `public/js/precos.js` (tela de contratar).
+- Não precisa cadastrar produto no Asaas: `/api/checkout` cria um link de pagamento novo a cada pedido.
+- Teste de pagamento: defina o segredo `TESTE_CENTAVOS` (ex.: 500) no Cloudflare; os pedidos passam a cobrar esse valor. Apague depois.
+- Vídeo do hero: preencha `HERO_VIDEO` no fim do `index.html`. Cases: o card da Vetclin está em `index.html` (seção `cases`).
+- Os planos antigos (Start, Essencial, Médio, Premium) saíram do servidor; `netlify/lib/entregas.gen.mjs` ganhou os 4 novos à mão.

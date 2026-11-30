@@ -14,7 +14,7 @@ function produtoDoLink(nome) {
   const p = String(nome || '').replace(' (TESTE)', '').replace(/^Studios Miau - /, '').replace(/ - SM-[a-z0-9]+-\d+-[a-f0-9]+$/, '').trim().slice(0, 80);
   const plano = /^Plano /.test(p);
   const sv = plano ? '' : Object.keys(SERVICOS).find((k) => p.startsWith(SERVICOS[k].nome)) || '';
-  return { produto: p, tipo: plano ? 'plano' : 'servico', servico: sv, premium: /^Plano Premium/.test(p), teste };
+  return { produto: p, tipo: plano ? 'plano' : 'servico', servico: sv, premium: /^Plano Assinatura/.test(p), teste };
 }
 
 export default async (req) => {

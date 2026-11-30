@@ -39,7 +39,7 @@ export default async (req, context) => {
   if (avulso && !Object.hasOwn(SERVICOS, c.servico_id)) return json({ ok: false, erro: 'Serviço inválido.' }, 400);
   if (avulso && !SERVICOS[c.servico_id].a_partir_de) return json({ ok: false, erro: 'Este serviço é sob proposta: é com a equipe.' }, 422);
   if (!avulso && !Object.hasOwn(PLANOS, c.plano_id)) return json({ ok: false, erro: 'Plano inválido.' }, 400);
-  const periodo = avulso ? '' : PERIODOS[c.periodo_id];
+  const periodo = avulso ? '' : (PLANOS[c.plano_id]?.unico ? 'unico' : PERIODOS[c.periodo_id]);
   const forma = FORMAS[c.forma.toLowerCase()];
   const cot = avulso ? cotacaoServico(c.servico_id, Number(bruto?.quantidade ?? 1), forma, opcTeste) : periodo && forma ? cotacao(c.plano_id, periodo, forma, c.rede_extra, opcTeste) : null;
   if (!cot) return json({ ok: false, erro: avulso ? 'Serviço, quantidade ou forma de pagamento inválidos.' : 'Plano, período ou forma de pagamento inválidos.' }, 400);
