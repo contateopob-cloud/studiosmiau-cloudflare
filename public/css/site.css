@@ -1,8 +1,8 @@
 /* Studios Miau — visual "Ritmo Intencional".
    Paleta do briefing: areia, branco, grafite, terra (apoio) e rosa queimado (só botões, uma palavra por título e o cursor da timeline). */
 :root{
-  --areia:#F4EFE7; --branco:#FFFFFF; --ink:#1F1B18; --muted:#5A514A;
-  --rosa:#B03A55; --rosa-esc:#952F47; --terra:#8A6A4F; --terra-txt:#765840;
+  --areia:#FFFFFF; --branco:#F4EFE7; /* nomes históricos: --areia é o FUNDO (agora branco); --branco é a cor das seções alternadas (areia #F4EFE7) */ --ink:#1F1B18; --muted:#5A514A;
+  --rosa:#C8205A; --rosa-esc:#A91A4C; --terra:#8A6A4F; --terra-txt:#765840;
   --linha:#DDD3C6; --linha-esc:#3A332E; --claro:#D9D0C5;
   --r:8px; --wrap:1180px; --pad:20px;
 }
@@ -81,7 +81,7 @@ a{color:inherit;text-underline-offset:3px}
 .monitor figcaption{margin-top:14px;font-size:.92rem;color:var(--muted)}
 .monitor figcaption b{color:var(--ink)}
 .tela video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tela .som{position:absolute;left:12px;bottom:12px;min-height:40px;padding:8px 14px;border:0;border-radius:var(--r);background:rgba(244,239,231,.96);color:var(--ink);font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.tela .som{position:absolute;left:12px;bottom:12px;min-height:40px;padding:8px 14px;border:0;border-radius:var(--r);background:rgba(255,255,255,.96);color:var(--ink);font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
 
 /* ============ o defeito invisível ============ */
 .cols{display:grid;gap:36px}
@@ -114,6 +114,7 @@ a{color:inherit;text-underline-offset:3px}
 /* ============ atendimento ============ */
 .atend{display:grid;gap:16px}
 .atend > div{border-radius:var(--r);padding:32px 28px;background:var(--branco)}
+.sec.branco .atend > div{background:var(--areia)}
 .atend h3{font-size:1.45rem;letter-spacing:-.02em}
 .atend p{color:var(--muted);margin-top:12px;max-width:30em}
 
@@ -173,7 +174,7 @@ a{color:inherit;text-underline-offset:3px}
 }
 
 /* case */
-.case{background:var(--areia);border-radius:var(--r);padding:28px 24px}
+.case{background:var(--branco);border-radius:var(--r);padding:28px 24px}
 .case .cli{font-size:.95rem;font-weight:700;color:var(--terra-txt)}
 .case h3{margin-top:10px;font-size:clamp(1.6rem,4.8vw,2.6rem);line-height:1.1;letter-spacing:-.03em;max-width:18em}
 .metricas{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:26px}
@@ -231,7 +232,7 @@ html:not(.pv) #previa-view{display:none}
 .pvv iframe,.pvv .play{position:absolute;inset:0;width:100%;height:100%;border:0}
 .pvv .play{padding:0;border:0;background:none;cursor:pointer}
 .pvv .play img{width:100%;height:100%;object-fit:cover}
-.pvv .play::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(244,239,231,.94)}
+.pvv .play::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.94)}
 .pvv .play::before{content:"";position:absolute;left:50%;top:50%;margin:-11px 0 0 -6px;border-left:18px solid var(--rosa);border-top:11px solid transparent;border-bottom:11px solid transparent;z-index:1}
 .pv-msg{margin:18px 0 0;max-width:34rem;border-left:2px solid var(--rosa);padding-left:16px;font-size:1.02rem}
 .pv-q{font-size:1.4rem;margin:40px 0 14px}
@@ -310,10 +311,57 @@ html:not(.pv) #previa-view{display:none}
   .foot-in{flex-direction:row;justify-content:space-between;align-items:flex-end}
 }
 @media (min-width:960px){
-  .top{position:sticky;top:0;background:rgba(244,239,231,.96);backdrop-filter:blur(6px)}
+  .top{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px)}
   .top-in{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand menu wa";column-gap:28px;padding-top:0;padding-bottom:0;min-height:70px}
   .menu{justify-content:center;gap:0 28px;overflow:visible;margin:0;padding:0}
 }
 @media (min-width:1100px){
   .planos{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* ================= animações ================= */
+/* Hero: um Reels de 30 s tocando em loop (12 s). Proporções das etapas: 3 / 2 / 8 / 1.4 (de 14.4). */
+.tela-top .lbl,.fala-s{position:absolute;opacity:0}
+.tela-top .lbls{position:relative;display:block;height:1.4em;flex:1}
+.tela-top .lbl{left:0;top:0;white-space:nowrap}
+.falas{position:relative;flex:1;display:flex;align-items:center}
+.fala-s{left:0;right:0;top:50%;transform:translateY(-50%)}
+.fala-s.dim{color:var(--claro);font-weight:400}
+.barra .prog{position:absolute;left:0;top:0;bottom:0;width:100%;transform-origin:left;transform:scaleX(.2083);background:rgba(255,255,255,.18);border-radius:2px;pointer-events:none}
+.anim .cursor{animation:mv-cursor 12s linear infinite}
+.anim .barra .prog{animation:mv-prog 12s linear infinite}
+.anim .b1{animation:beat1 12s infinite}.anim .b2{animation:beat2 12s infinite}.anim .b3{animation:beat3 12s infinite}.anim .b4{animation:beat4 12s infinite}
+.tela:not(.anim) .b1{opacity:1}
+@keyframes mv-cursor{from{left:0}to{left:calc(100% - 2px)}}
+@keyframes mv-prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes beat1{0%{opacity:0}1.5%,19.5%{opacity:1}20.8%,100%{opacity:0}}
+@keyframes beat2{0%,20.8%{opacity:0}22%,33.5%{opacity:1}34.7%,100%{opacity:0}}
+@keyframes beat3{0%,34.7%{opacity:0}36%,89%{opacity:1}90.3%,100%{opacity:0}}
+@keyframes beat4{0%,90.3%{opacity:0}90.4%,99%{opacity:1}100%{opacity:0}}
+
+/* Revelar ao rolar: só blocos (títulos sempre visíveis). Sem JS ou com "reduzir movimento", tudo aparece. */
+.js [data-rv]{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js [data-rv].in{opacity:1;transform:none}
+.js [data-rv-d="1"]{transition-delay:.08s}.js [data-rv-d="2"]{transition-delay:.16s}.js [data-rv-d="3"]{transition-delay:.24s}
+
+/* Método: a trilha preenche etapa por etapa */
+.js .trilha span{transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .trilha.in span{transform:scaleX(1)}
+.js .trilha.in span:nth-child(2){transition-delay:.35s}.js .trilha.in span:nth-child(3){transition-delay:.7s;transition-duration:1s}.js .trilha.in span:nth-child(4){transition-delay:1.6s}
+
+/* 3 meses: a linha se desenha */
+.js .meses li::before{transform:scaleY(0);transform-origin:top;transition:transform .8s ease}
+.js .meses.in li::before{transform:none}
+.js .meses.in li:nth-child(2)::before{transition-delay:.5s}
+@media (min-width:760px){.js .meses li::before{transform:scaleX(0);transform-origin:left}.js .meses.in li::before{transform:none}}
+
+/* botões: retorno ao toque */
+.btn{transition:background .2s,transform .2s}
+.btn:active{transform:scale(.98)}
+
+@media (prefers-reduced-motion:reduce){
+  .anim .cursor,.anim .barra .prog,.anim .b1,.anim .b2,.anim .b3,.anim .b4{animation:none}
+  .anim .b1{opacity:1}.anim .barra .prog{transform:scaleX(.2083)}
+  .js [data-rv]{opacity:1;transform:none;transition:none}
+  .js .trilha span,.js .meses li::before{transform:none!important;transition:none}
 }
