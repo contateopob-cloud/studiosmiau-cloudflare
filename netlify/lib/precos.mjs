@@ -19,7 +19,7 @@ export const PLANOS = {
   // Planos da versão "Ritmo Intencional" (substituem Start/Essencial/Médio/Premium). Valor mensal à vista no Pix.
   // unico: cobrança única (sem mensalidade). visita: inclui captação presencial (só Barcarena e Belém).
   // redeExtra: 0 = o plano não vende redes extras.
-  diagnostico:   { nome: 'Diagnóstico Intencional', mensal: 497,  unico: true,  visita: false, redeExtra: 0 },
+  diagnostico:   { nome: 'Diagnóstico Completo', mensal: 497,  unico: true,  visita: false, redeExtra: 0 },
   direcao:       { nome: 'Direção',                 mensal: 1497, visita: false, redeExtra: 0 },
   posicionamento:{ nome: 'Posicionamento',          mensal: 2497, visita: false, redeExtra: 0 },
   assinatura:    { nome: 'Assinatura',              mensal: 3497, visita: true,  redeExtra: 0 },

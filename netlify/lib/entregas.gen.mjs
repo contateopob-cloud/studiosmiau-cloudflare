@@ -2,7 +2,7 @@
 export const GERADO = "2026-11-06";
 export const ENTREGAS = {
   "diagnostico": {
-    "nome": "Diagnóstico Intencional",
+    "nome": "Diagnóstico Completo",
     "entregas": [
       "Análise completa do perfil do Instagram da empresa",
       "Análise em vídeo",

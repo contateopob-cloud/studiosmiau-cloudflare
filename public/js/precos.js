@@ -9,7 +9,7 @@ var P={
     anual:{label:'12 meses',meses:12,desc:0.15,parc:12,taxa:0.155}
   },
   planos:{
-    diagnostico:{nome:'Diagnóstico Intencional',mensal:497,unico:true,onde:'Remoto, todo o Brasil'},
+    diagnostico:{nome:'Diagnóstico Completo',mensal:497,unico:true,onde:'Remoto, todo o Brasil'},
     direcao:{nome:'Direção',mensal:1497,onde:'Remoto, todo o Brasil'},
     posicionamento:{nome:'Posicionamento',mensal:2497,onde:'Remoto, todo o Brasil'},
     assinatura:{nome:'Assinatura',mensal:3497,visita:true,onde:'Presencial em Barcarena e Belém'}

@@ -2,7 +2,7 @@
    Paleta do briefing: areia, branco, grafite, terra (apoio) e rosa queimado (só botões, uma palavra por título e o cursor da timeline). */
 :root{
   --areia:#FFFFFF; --branco:#F4EFE7; /* nomes históricos: --areia é o FUNDO (agora branco); --branco é a cor das seções alternadas (areia #F4EFE7) */ --ink:#1F1B18; --muted:#5A514A;
-  --rosa:#C8205A; --rosa-esc:#A91A4C; --terra:#8A6A4F; --terra-txt:#765840;
+  --rosa:#B03A55; --rosa-esc:#952F47; --terra:#8A6A4F; --terra-txt:#765840;
   --linha:#DDD3C6; --linha-esc:#3A332E; --claro:#D9D0C5;
   --r:8px; --wrap:1180px; --pad:20px;
 }
@@ -365,3 +365,41 @@ html:not(.pv) #previa-view{display:none}
   .js [data-rv]{opacity:1;transform:none;transition:none}
   .js .trilha span,.js .meses li::before{transform:none!important;transition:none}
 }
+
+/* ================= ajustes 01/12 ================= */
+/* microcópia abaixo do botão grátis */
+.cta-btn{display:inline-flex;flex-direction:column;align-items:flex-start;gap:8px}
+.micro{font-size:.88rem;color:var(--muted)}
+.final .micro{color:var(--claro);margin-top:10px}
+.hero .cta{align-items:flex-start}
+.hero .cta-nota{padding-top:15px}
+
+/* selo de som do vídeo do hero */
+.tela .selo{position:absolute;left:12px;right:12px;bottom:12px;min-height:44px;padding:10px 14px;border:0;border-radius:var(--r);background:rgba(255,255,255,.96);color:var(--ink);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;text-align:center}
+.tela .selo[aria-pressed="true"]{left:auto;right:12px}
+
+/* case: linha abaixo do título */
+.case-sub{margin-top:8px;font-size:1rem;color:var(--muted)}
+
+/* trabalhos: grade de vídeos 9:16 (carrossel no celular) */
+.trabs{margin-top:28px;display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1);padding:0 var(--pad) 8px;scrollbar-width:thin}
+.trab{scroll-snap-align:start;min-width:0}
+.trab-v{position:relative;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;background:var(--ink)}
+.trab-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.trab-play{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;cursor:pointer;padding:0}
+.trab-play::after{content:"";position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.92);transition:opacity .2s}
+.trab-play::before{content:"";position:absolute;left:50%;top:50%;margin:-10px 0 0 -5px;border-left:17px solid var(--rosa);border-top:10px solid transparent;border-bottom:10px solid transparent;z-index:1;transition:opacity .2s}
+.trab.on .trab-play::after,.trab.on .trab-play::before{opacity:0}
+.trab-som{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.94);font-size:1.1rem;cursor:pointer;z-index:2}
+.trab dl{margin:14px 0 0;display:grid;gap:4px}
+.trab dl div{display:flex;gap:8px}
+.trab dt{flex:0 0 5.6em;font-size:.88rem;font-weight:700;color:var(--terra-txt)}
+.trab dd{margin:0;font-size:.95rem}
+@media (min-width:760px){
+  .trabs{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;margin-left:0;margin-right:0;padding:0;gap:24px;margin-top:40px}
+}
+
+/* hero em areia (#F4EFE7) */
+.hero{background:var(--branco)}
+/* rosa #B03A55 não tem contraste suficiente no grafite: título das seções escuras sem destaque */
+.escuro h2 .k{color:inherit}

@@ -221,3 +221,9 @@ Depois de tocar em Gostei muito / Quero ajustar algo / Tenho uma dúvida, a pág
 - Teste de pagamento: defina o segredo `TESTE_CENTAVOS` (ex.: 500) no Cloudflare; os pedidos passam a cobrar esse valor. Apague depois.
 - Vídeo do hero: preencha `HERO_VIDEO` no fim do `index.html`. Cases: o card da Vetclin está em `index.html` (seção `cases`).
 - Os planos antigos (Start, Essencial, Médio, Premium) saíram do servidor; `netlify/lib/entregas.gen.mjs` ganhou os 4 novos à mão.
+
+## Vídeos (01/12/2026)
+- Vídeo do hero: suba `public/video/hero.mp4` (vertical 9:16, ideal até ~3 MB) e `public/img/hero-poster.webp` (primeiro quadro). O site troca a animação pelo vídeo sozinho; não precisa editar código.
+- Trabalhos: os vídeos ficam em `public/video/trabalhos/` e as capas em `public/img/trabalhos/`. A lista está em `TRABALHOS`, no fim de `public/index.html` (arquivo, poster, cliente, objetivo, resultado). Card cujo vídeo não existe não aparece.
+  - Já cadastrados: `vetclin-1.mp4` / `vetclin-1.webp` e `vetclin-2.mp4` / `vetclin-2.webp`.
+- Instagram do rodapé: foi removido; para voltar, acrescente o link em `public/*.html` (rodapé) quando houver o @.

@@ -58,11 +58,12 @@
       <h1>Sua empresa é <span class="k">maior</span> do que o seu Instagram mostra.</h1>
       <p class="sub">Vídeo cortado na pressa barateia a sua imagem. A gente instala estratégia, ritmo e edição intencional — e você só aparece.</p>
       <div class="cta">
-        <a class="btn" href="#contato" data-wa data-msg="Olá! Quero um diagnóstico do Instagram da minha empresa.">Quero um diagnóstico do meu perfil</a>
+        <span class="cta-btn"><a class="btn" href="#contato" data-wa data-msg="Olá! Quero uma análise rápida do Instagram da minha empresa.">Quero uma análise rápida do meu perfil</a><span class="micro">Grátis, pelo WhatsApp</span></span>
         <a class="cta-nota" href="/planos">Ver planos e valores</a>
       </div>
     </div>
-    <!-- MONITOR 9:16: mostra o método enquanto não há vídeo. Para pôr o vídeo neste mesmo quadro, preencha HERO_VIDEO no fim deste arquivo. -->
+    <!-- MONITOR 9:16: mostra o método enquanto não há vídeo.
+         Para trocar pelo vídeo: suba public/video/hero.mp4 (vertical 9:16) e public/img/hero-poster.webp (primeiro quadro). Não precisa editar nada aqui. -->
     <figure class="monitor" id="monitor">
       <div class="tela" id="tela">
         <div class="tela-top" id="tela-demo-top"><span class="lbls"><span class="lbl b1"><b>Gancho</b> · 0:00</span><span class="lbl b2"><b>Respiro</b> · 0:03</span><span class="lbl b3"><b>Prova</b> · 0:05</span><span class="lbl b4"><b>Corte seco</b> · 0:28</span></span><span>9:16</span></div>
@@ -70,15 +71,15 @@
         <div class="falas" id="tela-demo-fala">
           <p class="fala fala-s b1">Você perde o cliente antes do terceiro segundo.</p>
           <p class="fala fala-s b2 dim">…</p>
-          <p class="fala fala-s b3">Veja o mesmo perfil, antes e depois.</p>
+          <p class="fala fala-s b3 dim">Aqui entra a demonstração.</p>
           <p class="fala fala-s b4">Fim.</p>
         </div>
         <div class="scrub" id="tela-demo-scrub" aria-hidden="true">
           <div class="barra"><span></span><span></span><span></span><span></span><i class="prog"></i><i class="cursor"></i></div>
           <div class="barra-leg"><span>Gancho</span><span></span><span>Prova</span><span>Fim</span></div>
         </div>
-        <video id="hv" muted loop playsinline preload="none" aria-label="Vídeo Raio-X do Corte" hidden></video>
-        <button type="button" class="som" id="hv-som" aria-pressed="false" hidden>Ativar som</button>
+        <video id="hv" muted loop playsinline preload="none" aria-label="Vídeo da Studios Miau" hidden></video>
+        <button type="button" class="selo" id="hv-som" aria-pressed="false" hidden>🔊 Toque para ouvir a diferença</button>
       </div>
       <figcaption id="hv-cap">O método Ritmo Intencional num Reels de 30 segundos: gancho, respiro, prova e corte seco.</figcaption>
     </figure>
@@ -86,7 +87,7 @@
 </section>
 
 <!-- 2. O DEFEITO INVISÍVEL -->
-<section class="sec branco" id="defeito">
+<section class="sec" id="defeito">
   <div class="wrap">
     <div class="sec-h">
       <h2>O que faz uma empresa sólida parecer <span class="k">pequena</span>.</h2>
@@ -103,7 +104,7 @@
 <section class="sec escuro" id="metodo">
   <div class="wrap">
     <div class="sec-h">
-      <h2>O método: Ritmo <span class="k">Intencional</span></h2>
+      <h2>O método: Ritmo Intencional</h2>
       <p>Cada vídeo segue a mesma lógica: prender, preparar, provar e sair na hora certa.</p>
     </div>
     <div class="trilha" data-rv-x aria-hidden="true"><span></span><span></span><span></span><span></span></div>
@@ -113,6 +114,29 @@
       <li data-rv data-rv-d="2"><span class="t">o miolo</span><h3>Prova</h3><p>A demonstração. Aqui o ritmo acelera.</p></li>
       <li data-rv data-rv-d="3"><span class="t">a última frase</span><h3>Corte seco</h3><p>Termina na última frase, sem enrolação.</p></li>
     </ol>
+  </div>
+</section>
+
+<!-- TRABALHOS: case em destaque + vídeos (a lista de vídeos fica em TRABALHOS, no fim deste arquivo) -->
+<section class="sec" id="trabalhos">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2><span class="k">Trabalhos</span></h2>
+      <p>Só mostramos o que tem método ou número por trás.</p>
+    </div>
+    <article class="case" id="cases" data-rv>
+      <p class="cli">Vetclin — Clínica veterinária · Barcarena/PA</p>
+      <h3>Do zero a 549 seguidores em 90 dias</h3>
+      <p class="case-sub">89% do público é da região.</p>
+      <ul class="metricas">
+        <li data-rv data-rv-d="1"><b data-count="2435">2.435</b><span>visitas ao perfil</span></li>
+        <li data-rv data-rv-d="2"><b data-count="338">338</b><span>toques para chamar no WhatsApp ou ver como chegar</span></li>
+        <li data-rv data-rv-d="3"><b data-count="89" data-suf="%">89%</b><span>do público é da região</span></li>
+      </ul>
+      <p class="nota">Perfil criado do zero. Dados do Instagram Insights, 90 dias.</p>
+    </article>
+    <!-- Os cards de vídeo são montados pelo script a partir da lista TRABALHOS. Card sem arquivo de vídeo não aparece. -->
+    <div class="trabs" id="trabs" hidden></div>
   </div>
 </section>
 
@@ -153,15 +177,15 @@
     </div>
     <div class="planos">
       <article class="plano" data-rv data-rv-d="0">
-        <h3>Diagnóstico Intencional</h3>
+        <h3>Diagnóstico Completo</h3>
         <p class="onde">Remoto, todo o Brasil</p>
         <p class="preco"><b>R$ 497</b><span>pagamento único, no Pix</span></p>
         <p class="cartao">ou R$ 520,42 no cartão, taxa já incluída</p>
         <p class="desc">Uma análise completa do seu perfil, com um plano de 90 dias. Se você contratar um plano em até 7 dias, o valor é abatido da primeira mensalidade.</p>
         <p class="det">Análise em vídeo · plano de 90 dias · reunião de 45 min.</p>
         <div class="acoes">
-          <a class="btn" href="/contratar?plano=diagnostico" aria-label="Contratar o plano Diagnóstico Intencional">Contratar</a>
-          <a class="btn btn-line" href="/#contato" data-wa data-msg="Olá! Tenho interesse no plano Diagnóstico Intencional e quero tirar dúvidas." aria-label="Prefiro conversar antes sobre o plano Diagnóstico Intencional">Prefiro conversar antes</a>
+          <a class="btn" href="/contratar?plano=diagnostico" aria-label="Contratar o plano Diagnóstico Completo">Contratar</a>
+          <a class="btn btn-line" href="/#contato" data-wa data-msg="Olá! Tenho interesse no plano Diagnóstico Completo e quero tirar dúvidas." aria-label="Prefiro conversar antes sobre o plano Diagnóstico Completo">Prefiro conversar antes</a>
         </div>
       </article>
       <article class="plano" data-rv data-rv-d="1">
@@ -177,7 +201,7 @@
         </div>
       </article>
       <article class="plano top1" data-rv data-rv-d="2">
-        <span class="tag">Mais escolhido</span><h3>Posicionamento</h3>
+        <span class="tag">Recomendado</span><h3>Posicionamento</h3>
         <p class="onde">Remoto, todo o Brasil</p>
         <p class="preco"><b>R$ 2.497</b><span>por mês, no Pix</span></p>
         <p class="cartao">ou R$ 2.614,66 por mês no cartão, taxa já incluída</p>
@@ -201,7 +225,7 @@
         </div>
       </article>
     </div>
-    <p class="nota-planos"><b>Contrato mínimo de 3 meses</b> (o ciclo do método). Plano anual em até 12x sem juros no cartão.</p>
+    <p class="nota-planos"><b>Contrato mínimo de 3 meses</b> (o ciclo do método). Plano anual com 15% de desconto, no Pix ou em até 12x sem juros no cartão.</p>
     <p class="nota-planos"><a href="/planos">Ver a comparação completa dos planos</a></p>
   </div>
 </section>
@@ -217,28 +241,8 @@
   </div></div>
 </section>
 
-<!-- 6. CASES -->
-<section class="sec branco" id="cases">
-  <div class="wrap">
-    <div class="sec-h">
-      <h2>O que <span class="k">mudou</span> nos perfis</h2>
-    </div>
-    <article class="case" data-rv>
-      <p class="cli">Vetclin — Clínica veterinária · Barcarena/PA</p>
-      <h3>Do zero a 549 seguidores locais em 90 dias</h3>
-      <ul class="metricas">
-        <li data-rv data-rv-d="1"><b data-count="2435">2.435</b><span>visitas ao perfil</span></li>
-        <li data-rv data-rv-d="2"><b data-count="338">338</b><span>toques para chamar no WhatsApp ou ver como chegar</span></li>
-        <li data-rv data-rv-d="3"><b data-count="89" data-suf="%">89%</b><span>do público é da região</span></li>
-      </ul>
-      <p class="nota">Perfil criado do zero. Dados do Instagram Insights, 90 dias.</p>
-      <!-- Para incluir antes/depois: <div class="ab"> com duas <img loading="lazy"> em WebP 9:16. Para incluir citação: <blockquote> com autorização do cliente. -->
-    </article>
-  </div>
-</section>
-
 <!-- 7. QUEM FAZ -->
-<section class="sec" id="equipe">
+<section class="sec branco" id="equipe">
   <div class="wrap team">
     <!-- FOTO DA EQUIPE: substitua public/img/equipe.webp pela nova foto (mesmo nome, vertical 3:4, ~900x1200, até ~150 KB). -->
     <div class="team-photo" data-rv><img src="/img/equipe.webp" width="900" height="1200" alt="Roberto e Thais, da Studios Miau, com a câmera" loading="lazy" decoding="async"></div>
@@ -250,7 +254,7 @@
 </section>
 
 <!-- 8. REUNIÃO MENSAL -->
-<section class="sec branco" id="reuniao">
+<section class="sec" id="reuniao">
   <div class="wrap meet">
     <div >
       <h2>Uma reunião para <span class="k">ouvir</span> você</h2>
@@ -266,7 +270,7 @@
 </section>
 
 <!-- 9. FAQ -->
-<section class="sec" id="faq">
+<section class="sec branco" id="faq">
   <div class="wrap faq-grid">
     <div class="sec-h"><h2>Perguntas <span class="k">frequentes</span></h2><p>Não achou a sua? Pergunte no WhatsApp.</p></div>
     <div class="faq">
@@ -288,9 +292,10 @@
 <!-- 10. CTA FINAL -->
 <section class="final sec escuro" id="contato">
   <div class="wrap">
-    <h2>Vamos olhar o seu perfil com outros <span class="k">olhos</span>?</h2>
+    <h2>Vamos olhar o seu perfil com outros olhos?</h2>
     <p>Mande o seu @ no WhatsApp. A gente responde com o que mudaria primeiro.</p>
-    <a class="btn" href="#contato" data-wa data-msg="Olá! Quero um diagnóstico do Instagram da minha empresa.">Quero um diagnóstico do meu perfil</a>
+    <a class="btn" href="#contato" data-wa data-msg="Olá! Quero uma análise rápida do Instagram da minha empresa.">Quero uma análise rápida do meu perfil</a>
+    <p class="micro">Grátis, pelo WhatsApp</p>
   </div>
 </section>
 
@@ -317,9 +322,7 @@
       <a href="/planos">Planos</a>
       <a href="/servicos">Serviços</a>
       <a href="/termos">Termos</a>
-      <a href="/#contato" data-wa data-msg="Olá! Quero um diagnóstico do Instagram da minha empresa.">WhatsApp</a>
-      <!-- Instagram ESCONDIDO até preencher: troque PREENCHER (no link e no texto) pelo @ da Studios Miau e apague o hidden -->
-      <a href="https://www.instagram.com/PREENCHER/" target="_blank" rel="noopener" hidden>Instagram @[PREENCHER]</a>
+      <a href="/#contato" data-wa data-msg="Olá! Quero uma análise rápida do Instagram da minha empresa.">WhatsApp</a>
     </nav>
   </div>
 </footer>
@@ -333,33 +336,82 @@ var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelect
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
 var bindWa=function(r){window.MiauWa.bind(r);};
 
+/* Confere se um arquivo de vídeo existe (sem baixá-lo): responde true só para vídeo de verdade. */
+function existeVideo(url){
+  if(location.protocol==='file:') return Promise.resolve(false);
+  return fetch(url,{method:'HEAD',cache:'no-store'}).then(function(r){return r.ok&&/^video[/]/.test(r.headers.get('content-type')||'');}).catch(function(){return false;});
+}
+function depoisDoLoad(fn){ if(document.readyState==='complete') setTimeout(fn,0); else addEventListener('load',function(){setTimeout(fn,0);}); }
+var reduzM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 /* ===== VÍDEO DO HERO =====
-   Para ligar: preencha src (MP4 vertical 9:16, ideal até ~3 MB) e poster (imagem WebP do primeiro quadro).
-   Exemplo: var HERO_VIDEO={src:'/video/raio-x.mp4',poster:'/video/raio-x.webp',legenda:'Raio-X do Corte'};
-   O vídeo só é baixado quando chega perto da tela (não atrasa a página), toca mudo em loop e tem botão de som. */
-var HERO_VIDEO={src:'',poster:'',legenda:'Raio-X do Corte'};
-(function(){
-  if(!HERO_VIDEO.src) return;
-  var v=$('#hv'),btn=$('#hv-som');
-  ['#tela-demo-top','#tela-demo-fala','#tela-demo-scrub'].forEach(function(id){$(id).hidden=true;});
-  $('#tela').classList.remove('anim');
-  v.hidden=false; btn.hidden=false;
-  if(HERO_VIDEO.poster) v.poster=HERO_VIDEO.poster;
-  $('#hv-cap').textContent=HERO_VIDEO.legenda||'';
-  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function carregar(){
-    if(v.getAttribute('src')) return;
-    v.src=HERO_VIDEO.src; v.load();
-    if(reduz) v.controls=true; else {var p=v.play(); if(p&&p.catch) p.catch(function(){});}
-  }
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){carregar();o.disconnect();}});},{rootMargin:'200px'}).observe($('#monitor'));
-  } else carregar();
-  btn.addEventListener('click',function(){
-    v.muted=!v.muted; btn.textContent=v.muted?'Ativar som':'Desativar som'; btn.setAttribute('aria-pressed',String(!v.muted));
-    if(!v.muted&&v.paused) v.play();
+   Liga sozinho quando existir /video/hero.mp4 (poster: /img/hero-poster.webp).
+   Toca mudo em loop; o selo liga o som e recomeça do início. Só baixa depois que a página carregou. */
+depoisDoLoad(function(){
+  existeVideo('/video/hero.mp4').then(function(ok){
+    if(!ok) return;
+    var v=$('#hv'),selo=$('#hv-som');
+    ['#tela-demo-top','#tela-demo-fala','#tela-demo-scrub'].forEach(function(id){$(id).hidden=true;});
+    $('#tela').classList.remove('anim');
+    v.poster='/img/hero-poster.webp';
+    v.hidden=false; selo.hidden=false;
+    $('#hv-cap').textContent='O método Ritmo Intencional aplicado, do gancho ao corte seco.';
+    function carregar(){
+      if(v.getAttribute('src')) return;
+      v.src='/video/hero.mp4';
+      if(reduzM) v.controls=true; else {var p=v.play(); if(p&&p.catch) p.catch(function(){});}
+    }
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){carregar();o.disconnect();}});},{rootMargin:'200px'}).observe($('#monitor'));
+    } else carregar();
+    selo.addEventListener('click',function(){
+      carregar();
+      if(v.muted){ v.muted=false; v.currentTime=0; v.play(); selo.textContent='🔇 Tirar o som'; selo.setAttribute('aria-pressed','true'); }
+      else { v.muted=true; selo.textContent='🔊 Toque para ouvir a diferença'; selo.setAttribute('aria-pressed','false'); }
+    });
   });
-})();
+});
+
+/* ===== TRABALHOS (vídeos) =====
+   Para incluir um vídeo: suba o MP4 (9:16) e a imagem de capa (WebP) e acrescente uma linha nesta lista.
+   O card só aparece se o arquivo de vídeo existir no site. */
+var TRABALHOS=[
+  {arquivo:'/video/trabalhos/vetclin-1.mp4',poster:'/img/trabalhos/vetclin-1.webp',cliente:'Vetclin',objetivo:'Atrair tutores da região',resultado:'1.682 visualizações e 12 novos seguidores'},
+  {arquivo:'/video/trabalhos/vetclin-2.mp4',poster:'/img/trabalhos/vetclin-2.webp',cliente:'Vetclin',objetivo:'Aproximar a clínica do público',resultado:'816 visualizações'}
+];
+depoisDoLoad(function(){
+  var box=$('#trabs'); if(!box) return;
+  Promise.all(TRABALHOS.map(function(t){return existeVideo(t.arquivo);})).then(function(oks){
+    var lista=TRABALHOS.filter(function(t,i){return oks[i];});
+    if(!lista.length) return;
+    box.innerHTML=lista.map(function(t,i){
+      return '<article class="trab">'+
+        '<div class="trab-v"><video muted loop playsinline preload="none" poster="'+esc(t.poster)+'" data-src="'+esc(t.arquivo)+'" aria-label="Vídeo: '+esc(t.cliente)+', '+esc(t.objetivo)+'"></video>'+
+        '<button type="button" class="trab-play" aria-label="Tocar o vídeo de '+esc(t.cliente)+'"></button>'+
+        '<button type="button" class="trab-som" aria-pressed="false" aria-label="Ouvir com som">🔊</button></div>'+
+        '<dl><div><dt>Cliente</dt><dd>'+esc(t.cliente)+'</dd></div><div><dt>Objetivo</dt><dd>'+esc(t.objetivo)+'</dd></div><div><dt>Resultado</dt><dd>'+esc(t.resultado)+'</dd></div></dl></article>';
+    }).join('');
+    box.hidden=false;
+    var hover=window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches;
+    function vid(card){return card.querySelector('video');}
+    function tocar(card){var v=vid(card);if(!v.getAttribute('src'))v.src=v.getAttribute('data-src');var p=v.play();if(p&&p.catch)p.catch(function(){});card.classList.add('on');}
+    function parar(card){var v=vid(card);v.pause();card.classList.remove('on');}
+    function silenciarOutros(card){$$('.trab',box).forEach(function(c){if(c!==card){var v=vid(c);v.muted=true;parar(c);var b=c.querySelector('.trab-som');b.setAttribute('aria-pressed','false');b.textContent='🔊';}});}
+    $$('.trab',box).forEach(function(card){
+      var v=vid(card),som=card.querySelector('.trab-som');
+      if(hover){
+        card.addEventListener('mouseenter',function(){if(v.muted)tocar(card);});
+        card.addEventListener('mouseleave',function(){if(v.muted)parar(card);});
+      }
+      card.querySelector('.trab-play').addEventListener('click',function(){ if(v.paused){silenciarOutros(card);tocar(card);} else parar(card); });
+      som.addEventListener('click',function(e){
+        e.stopPropagation();
+        if(v.muted){silenciarOutros(card);v.muted=false;v.currentTime=0;tocar(card);som.setAttribute('aria-pressed','true');som.textContent='🔇';som.setAttribute('aria-label','Tirar o som');}
+        else {v.muted=true;som.setAttribute('aria-pressed','false');som.textContent='🔊';som.setAttribute('aria-label','Ouvir com som');}
+      });
+    });
+  });
+});
 
 /* Funil: só registra a visita à home (a rota /api/funil já existe). Sem dados pessoais. */
 function visita(){
