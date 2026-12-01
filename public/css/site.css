@@ -431,3 +431,14 @@ html:not(.pv) #previa-view{display:none}
 .reel-perfil b{font-family:var(--font-display);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .reel-perfil .seguir{flex:none;border:1px solid rgba(255,255,255,.6);border-radius:6px;padding:1px 8px;font-size:.75rem;font-weight:600}
 @media (max-width:759px){.reel-acoes{gap:14px;bottom:86px}.reel-acoes span,.reel-acoes svg{width:20px;height:20px}.tela .falas{padding-right:34px}}
+
+/* Reels do hero: a fala longa da "Prova" fica menor e com espaço livre à direita dos ícones */
+.tela .falas{padding-right:48px}
+.fala-s.b3{font-size:1.2rem;line-height:1.2;max-width:none}
+@media (min-width:760px){.fala-s.b3{font-size:1.32rem}}
+@media (max-width:759px){.tela .falas{padding-right:40px}}
+/* o texto fica numa área própria, entre o topo e a coluna de ícones (nunca encosta neles) */
+.tela .falas{position:absolute;left:18px;right:18px;top:52px;bottom:250px;padding-right:0}
+@media (max-width:759px){.tela .falas{left:16px;right:16px;top:44px;bottom:214px}}
+.reel-perfil{margin-top:auto} /* perfil e barra continuam no rodapé da tela */
+@media (min-width:760px) and (max-width:959px){.fala-s.b3{font-size:1.12rem}}
