@@ -89,12 +89,12 @@ a{color:inherit;text-underline-offset:3px}
 .tela-top b{color:var(--areia);font-weight:700}
 .fala{font-size:clamp(1.25rem,5vw,1.75rem);font-weight:700;line-height:1.15;letter-spacing:-.02em;max-width:15ch}
 .scrub{display:grid;gap:8px}
-.barra{position:relative;display:grid;grid-template-columns:3fr 2fr 8fr 1.4fr;gap:3px;height:10px}
+.barra{position:relative;display:grid;grid-template-columns:3fr 2fr 7fr 2.4fr;gap:3px;height:10px}
 .barra span{background:#27272A;border-radius:2px}
 .barra span:first-child{background:#52525B}
 .cursor{position:absolute;top:-6px;bottom:-6px;left:calc(3 / 14.4 * 100%);width:2px;background:var(--rosa)}
 .cursor::before{content:"";position:absolute;top:-2px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--rosa)}
-.barra-leg{display:grid;grid-template-columns:3fr 2fr 8fr 1.4fr;gap:3px;font-size:.68rem;color:var(--claro);white-space:nowrap}
+.barra-leg{display:grid;grid-template-columns:3fr 2fr 7fr 2.4fr;gap:3px;font-size:.68rem;color:var(--claro);white-space:nowrap}
 .barra-leg span{overflow:hidden;text-overflow:clip}
 .monitor figcaption{margin-top:14px;font-size:.92rem;color:var(--muted)}
 .monitor figcaption b{color:var(--ink)}
@@ -108,7 +108,7 @@ a{color:inherit;text-underline-offset:3px}
 .col p{color:var(--muted);max-width:26em}
 
 /* ============ método (seção escura) ============ */
-.trilha{display:grid;grid-template-columns:3fr 2fr 8fr 1.4fr;gap:4px;height:14px;margin-bottom:28px}
+.trilha{display:grid;grid-template-columns:3fr 2fr 7fr 2.4fr;gap:4px;height:14px;margin-bottom:28px}
 .trilha span{background:var(--linha-esc);border-radius:2px}
 .trilha span:first-child{background:#52525B}
 .trilha span:last-child{background:var(--rosa)}
@@ -350,13 +350,18 @@ html:not(.pv) #previa-view{display:none}
 .anim .cursor{animation:mv-cursor 12s linear infinite}
 .anim .barra .prog{animation:mv-prog 12s linear infinite}
 .anim .b1{animation:beat1 12s infinite}.anim .b2{animation:beat2 12s infinite}.anim .b3{animation:beat3 12s infinite}.anim .b4{animation:beat4 12s infinite}
+.anim .b3a{animation:beat3a 12s infinite}.anim .b3b{animation:beat3b 12s infinite}.anim .fala-s.b4{animation:beat4f 12s infinite}
 .tela:not(.anim) .b1{opacity:1}
 @keyframes mv-cursor{from{left:0}to{left:calc(100% - 2px)}}
 @keyframes mv-prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes beat1{0%{opacity:0}1.5%,19.5%{opacity:1}20.8%,100%{opacity:0}}
 @keyframes beat2{0%,20.8%{opacity:0}22%,33.5%{opacity:1}34.7%,100%{opacity:0}}
-@keyframes beat3{0%,34.7%{opacity:0}36%,89%{opacity:1}90.3%,100%{opacity:0}}
-@keyframes beat4{0%,90.3%{opacity:0}90.4%,99%{opacity:1}100%{opacity:0}}
+@keyframes beat3{0%,34.7%{opacity:0}36%,82%{opacity:1}83.3%,100%{opacity:0}}
+@keyframes beat3a{0%,34.7%{opacity:0}36%,57.5%{opacity:1}59%,100%{opacity:0}}
+@keyframes beat3b{0%,59%{opacity:0}60.3%,81.8%{opacity:1}83.3%,100%{opacity:0}}
+@keyframes beat4{0%,83.3%{opacity:0;transform:translateY(6px)}85.5%,98.5%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+/* fala final: mesmo tempo do beat4, somando o deslocamento à centralização vertical da fala */
+@keyframes beat4f{0%,83.3%{opacity:0;transform:translateY(calc(-50% + 6px))}85.5%,98.5%{opacity:1;transform:translateY(-50%)}100%{opacity:0;transform:translateY(-50%)}}
 
 /* Revelar ao rolar: só blocos (títulos sempre visíveis). Sem JS ou com "reduzir movimento", tudo aparece. */
 .js [data-rv]{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -379,7 +384,7 @@ html:not(.pv) #previa-view{display:none}
 .btn:active{transform:scale(.98)}
 
 @media (prefers-reduced-motion:reduce){
-  .anim .cursor,.anim .barra .prog,.anim .b1,.anim .b2,.anim .b3,.anim .b4{animation:none}
+  .anim .cursor,.anim .barra .prog,.anim .b1,.anim .b2,.anim .b3,.anim .b3a,.anim .b3b,.anim .b4,.anim .fala-s.b4{animation:none}
   .anim .b1{opacity:1}.anim .barra .prog{transform:scaleX(.2083)}
   .js [data-rv]{opacity:1;transform:none;transition:none}
   .js .trilha span,.js .meses li::before{transform:none!important;transition:none}
@@ -442,3 +447,9 @@ html:not(.pv) #previa-view{display:none}
 @media (max-width:759px){.tela .falas{left:16px;right:16px;top:44px;bottom:214px}}
 .reel-perfil{margin-top:auto} /* perfil e barra continuam no rodapé da tela */
 @media (min-width:760px) and (max-width:959px){.fala-s.b3{font-size:1.12rem}}
+
+/* Prova em duas falas: na b3b, a primeira linha (em) fica menor e mais clara, e a conclusão em branco forte */
+.fala-s.b3b{font-size:1.45rem}
+@media (min-width:760px){.fala-s.b3b{font-size:1.6rem}}
+@media (min-width:760px) and (max-width:959px){.fala-s.b3b{font-size:1.3rem}}
+.fala-s em{display:block;font-style:normal;font-family:var(--font-body);font-weight:400;font-size:.62em;line-height:1.35;color:var(--claro);margin-bottom:6px}
