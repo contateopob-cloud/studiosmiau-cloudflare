@@ -87,7 +87,7 @@ a{color:inherit;text-underline-offset:3px}
 .tela{position:relative;aspect-ratio:9/16;background:var(--ink);color:var(--areia);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:18px}
 .tela-top{display:flex;justify-content:space-between;font-size:.82rem;color:var(--claro);font-variant-numeric:tabular-nums}
 .tela-top b{color:var(--areia);font-weight:700}
-.fala{font-size:clamp(1.25rem,5vw,1.75rem);font-weight:700;line-height:1.15;letter-spacing:-.02em;max-width:15ch}
+.fala{font-size:clamp(1.18rem,4.2vw,1.48rem);font-weight:700;line-height:1.28;letter-spacing:-0.025em;max-width:16ch}
 .scrub{display:grid;gap:8px}
 .barra{position:relative;display:grid;grid-template-columns:3fr 2fr 7fr 2.4fr;gap:3px;height:10px}
 .barra span{background:#27272A;border-radius:2px}
@@ -349,19 +349,21 @@ html:not(.pv) #previa-view{display:none}
 .barra .prog{position:absolute;left:0;top:0;bottom:0;width:100%;transform-origin:left;transform:scaleX(.2083);background:rgba(255,255,255,.18);border-radius:2px;pointer-events:none}
 .anim .cursor{animation:mv-cursor 12s linear infinite}
 .anim .barra .prog{animation:mv-prog 12s linear infinite}
-.anim .b1{animation:beat1 12s infinite}.anim .b2{animation:beat2 12s infinite}.anim .b3{animation:beat3 12s infinite}.anim .b4{animation:beat4 12s infinite}
-.anim .b3a{animation:beat3a 12s infinite}.anim .b3b{animation:beat3b 12s infinite}.anim .fala-s.b4{animation:beat4f 12s infinite}
+.anim .b1{animation:beat1 12s linear infinite}
+.anim .b2{animation:beat2 12s linear infinite}
+.anim .b3{animation:beat3 12s linear infinite}
+.anim .b3a{animation:beat3a 12s linear infinite}
+.anim .b3b{animation:beat3b 12s linear infinite}
+.anim .b4{animation:beat4 12s linear infinite}
 .tela:not(.anim) .b1{opacity:1}
 @keyframes mv-cursor{from{left:0}to{left:calc(100% - 2px)}}
 @keyframes mv-prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes beat1{0%{opacity:0}1.5%,19.5%{opacity:1}20.8%,100%{opacity:0}}
-@keyframes beat2{0%,20.8%{opacity:0}22%,33.5%{opacity:1}34.7%,100%{opacity:0}}
-@keyframes beat3{0%,34.7%{opacity:0}36%,82%{opacity:1}83.3%,100%{opacity:0}}
-@keyframes beat3a{0%,34.7%{opacity:0}36%,57.5%{opacity:1}59%,100%{opacity:0}}
-@keyframes beat3b{0%,59%{opacity:0}60.3%,81.8%{opacity:1}83.3%,100%{opacity:0}}
-@keyframes beat4{0%,83.3%{opacity:0;transform:translateY(6px)}85.5%,98.5%{opacity:1;transform:none}100%{opacity:0;transform:none}}
-/* fala final: mesmo tempo do beat4, somando o deslocamento à centralização vertical da fala */
-@keyframes beat4f{0%,83.3%{opacity:0;transform:translateY(calc(-50% + 6px))}85.5%,98.5%{opacity:1;transform:translateY(-50%)}100%{opacity:0;transform:translateY(-50%)}}
+@keyframes beat2{0%,20.8%{opacity:0}22.2%,33.5%{opacity:1}34.7%,100%{opacity:0}}
+@keyframes beat3{0%,34.7%{opacity:0}36%,82.2%{opacity:1}83.3%,100%{opacity:0}}
+@keyframes beat3a{0%,34.7%{opacity:0}36%,57.8%{opacity:1}59%,100%{opacity:0}}
+@keyframes beat3b{0%,59%{opacity:0}60.2%,82.2%{opacity:1}83.3%,100%{opacity:0}}
+@keyframes beat4{0%,83.3%{opacity:0}84.5%,98.8%{opacity:1}100%{opacity:0}}
 
 /* Revelar ao rolar: só blocos (títulos sempre visíveis). Sem JS ou com "reduzir movimento", tudo aparece. */
 .js [data-rv]{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -384,7 +386,8 @@ html:not(.pv) #previa-view{display:none}
 .btn:active{transform:scale(.98)}
 
 @media (prefers-reduced-motion:reduce){
-  .anim .cursor,.anim .barra .prog,.anim .b1,.anim .b2,.anim .b3,.anim .b3a,.anim .b3b,.anim .b4,.anim .fala-s.b4{animation:none}
+  .anim .cursor,.anim .barra .prog,.anim .b1,.anim .b2,.anim .b3,.anim .b3a,.anim .b3b,.anim .b4,.anim .ln{animation:none}
+  .anim .ln{color:#FFFFFF;transform:none}
   .anim .b1{opacity:1}.anim .barra .prog{transform:scaleX(.2083)}
   .js [data-rv]{opacity:1;transform:none;transition:none}
   .js .trilha span,.js .meses li::before{transform:none!important;transition:none}
@@ -438,18 +441,38 @@ html:not(.pv) #previa-view{display:none}
 @media (max-width:759px){.reel-acoes{gap:14px;bottom:86px}.reel-acoes span,.reel-acoes svg{width:20px;height:20px}.tela .falas{padding-right:34px}}
 
 /* Reels do hero: a fala longa da "Prova" fica menor e com espaço livre à direita dos ícones */
-.tela .falas{padding-right:48px}
-.fala-s.b3{font-size:1.2rem;line-height:1.2;max-width:none}
-@media (min-width:760px){.fala-s.b3{font-size:1.32rem}}
-@media (max-width:759px){.tela .falas{padding-right:40px}}
 /* o texto fica numa área própria, entre o topo e a coluna de ícones (nunca encosta neles) */
-.tela .falas{position:absolute;left:18px;right:18px;top:52px;bottom:250px;padding-right:0}
+.tela .falas{position:absolute;left:18px;right:18px;top:52px;bottom:250px;padding-right:44px}
 @media (max-width:759px){.tela .falas{left:16px;right:16px;top:44px;bottom:214px}}
 .reel-perfil{margin-top:auto} /* perfil e barra continuam no rodapé da tela */
-@media (min-width:760px) and (max-width:959px){.fala-s.b3{font-size:1.12rem}}
 
 /* Prova em duas falas: na b3b, a primeira linha (em) fica menor e mais clara, e a conclusão em branco forte */
-.fala-s.b3b{font-size:1.45rem}
-@media (min-width:760px){.fala-s.b3b{font-size:1.6rem}}
-@media (min-width:760px) and (max-width:959px){.fala-s.b3b{font-size:1.3rem}}
-.fala-s em{display:block;font-style:normal;font-family:var(--font-body);font-weight:400;font-size:.62em;line-height:1.35;color:var(--claro);margin-bottom:6px}
+
+/* ===== Leitura guiada linha por linha (efeito holofote), sincronizada com o loop de 12 s ===== */
+.falas{padding-right:44px}
+.fala .ln{display:block;color:rgba(255,255,255,.24);transform:translateY(4px);transition:none}
+.fala .ln + .ln{margin-top:6px}
+.tela:not(.anim) .fala .ln{color:#FFFFFF;transform:none}
+.anim .ln-1a{animation:ln1a 12s linear infinite}
+.anim .ln-1b{animation:ln1b 12s linear infinite}
+.anim .ln-2{animation:ln2 12s linear infinite}
+.anim .ln-3a1{animation:ln3a1 12s linear infinite}
+.anim .ln-3a2{animation:ln3a2 12s linear infinite}
+.anim .ln-3b1{animation:ln3b1 12s linear infinite}
+.anim .ln-3b2{animation:ln3b2 12s linear infinite}
+.anim .ln-4a{animation:ln4a 12s linear infinite}
+.anim .ln-4b{animation:ln4b 12s linear infinite}
+/* Tela 1: Gancho (0% a 20.8%) */
+@keyframes ln1a{0%{color:rgba(255,255,255,.24);transform:translateY(4px)}2%,8.5%{color:#FFFFFF;transform:translateY(0)}10.5%,20.8%{color:rgba(255,255,255,.45);transform:translateY(0)}100%{color:rgba(255,255,255,.24);transform:translateY(4px)}}
+@keyframes ln1b{0%,8%{color:rgba(255,255,255,.24);transform:translateY(4px)}10.5%,19.8%{color:#FFFFFF;transform:translateY(0)}20.8%,100%{color:rgba(255,255,255,.24);transform:translateY(4px)}}
+/* Tela 2: Respiro (20.8% a 34.7%) */
+@keyframes ln2{0%,21%{color:rgba(255,255,255,.2);transform:translateY(5px)}24.5%,33.5%{color:#D4D4D8;transform:translateY(0)}34.7%,100%{color:rgba(255,255,255,.2);transform:translateY(5px)}}
+/* Tela 3: Prova parte 1 (34.7% a 59%) */
+@keyframes ln3a1{0%,34.7%{color:rgba(255,255,255,.24);transform:translateY(4px)}37%,45.5%{color:#FFFFFF;transform:translateY(0)}47.5%,59%{color:rgba(255,255,255,.45);transform:translateY(0)}100%{color:rgba(255,255,255,.24);transform:translateY(4px)}}
+@keyframes ln3a2{0%,45%{color:rgba(255,255,255,.24);transform:translateY(4px)}47.5%,58%{color:#FFFFFF;transform:translateY(0)}59%,100%{color:rgba(255,255,255,.24);transform:translateY(4px)}}
+/* Tela 4: Prova parte 2 (59% a 83.3%) */
+@keyframes ln3b1{0%,59%{color:rgba(255,255,255,.24);transform:translateY(4px)}61.2%,70%{color:#FFFFFF;transform:translateY(0)}72%,83.3%{color:rgba(255,255,255,.45);transform:translateY(0)}100%{color:rgba(255,255,255,.24);transform:translateY(4px)}}
+@keyframes ln3b2{0%,69.5%{color:rgba(255,255,255,.24);transform:translateY(4px)}72%,82.3%{color:#FFFFFF;transform:translateY(0)}83.3%,100%{color:rgba(255,255,255,.24);transform:translateY(4px)}}
+/* Tela 5: Corte seco (83.3% a 100%) */
+@keyframes ln4a{0%,83.3%{color:rgba(255,255,255,.24);transform:translateY(4px)}85%,89.5%{color:#FFFFFF;transform:translateY(0)}91.5%,100%{color:rgba(255,255,255,.45);transform:translateY(0)}}
+@keyframes ln4b{0%,89%{color:rgba(255,255,255,.24);transform:translateY(4px)}91.5%,99%{color:#FFFFFF;transform:translateY(0)}100%{color:rgba(255,255,255,.24);transform:translateY(4px)}}
